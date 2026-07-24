@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LalaBot • Yönetim Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="brand-text">
+          <h2>LalaBot</h2>
+          <span>Dashboard v1.0</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Genel Bakış</a>
+        <a href="#schedule-section" class="nav-item"><i class="fa-solid fa-calendar-plus"></i> Duyuru Zamanla</a>
+        <a href="#list-section" class="nav-item"><i class="fa-solid fa-list-check"></i> Duyuru Listesi</a>
+        <a href="#analytics-section" class="nav-item"><i class="fa-solid fa-chart-column"></i> Analiz & İstatistik</a>
+      </nav>
+
+      <div class="bot-status-card">
+        <div class="status-indicator online" id="botStatusDot"></div>
+        <div class="bot-info">
+          <span class="bot-name" id="botName">Yükleniyor...</span>
+          <span class="bot-guilds" id="botGuilds">0 Sunucu</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title">
+          <h1>Duyuru & Zamanlama Paneli</h1>
+          <p>Yayın duyurularınızı önceden planlayın veya anlık bildiriminizi kanallara ulaştırın.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="fetchStatus(); loadAnalytics();"><i class="fa-solid fa-rotate"></i> Yenile</button>
+        </div>
+      </header>
+
+      <!-- Quick Stats Grid -->
+      <section class="stats-grid" id="dashboard">
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-paper-plane"></i></div>
+          <div class="stat-details">
+            <span class="stat-label">Bekleyen Duyurular</span>
+            <h3 id="statPending">0</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-details">
+            <span class="stat-label">Gönderilenler</span>
+            <h3 id="statSent">0</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-mouse-pointer"></i></div>
+          <div class="stat-details">
+            <span class="stat-label">Yayın Linki Tıklanması</span>
+            <h3 id="statClicks">0</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon neon"><i class="fa-solid fa-bolt"></i></div>
+          <div class="stat-details">
+            <span class="stat-label">Kick Kanalı</span>
+            <h3 id="statKick">playlever</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Workspace: Form + Live Discord Preview -->
+      <section class="workspace-grid" id="schedule-section">
+        <!-- Form Panel -->
+        <div class="glass-card form-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-pen-to-square"></i> Duyuru Oluştur & Zamanla</h3>
+          </div>
+
+          <form id="announcementForm">
+            <div class="form-group">
+              <label for="platform">Duyuru / Platform Türü <span class="req">*</span></label>
+              <select id="platform">
+                <option value="kick" selected>🟢 Kick Canlı Yayını (Kick Logosu & Yeşil Tema)</option>
+                <option value="giveaway">🎁 Gemi Çekilişi (Altın Tema & Hediye İkonu)</option>
+                <option value="youtube">🔴 YouTube Videosu / Yayını (YouTube Logosu & Kırmızı Tema)</option>
+                <option value="general">📢 Genel Sunucu Duyurusu (Bot Logosu & Mavi Tema)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Duyuru Başlığı <span class="req">*</span></label>
+              <input type="text" id="title" placeholder="Örn: 🚀 Kick Minecraft Yayını Başlıyor!" required>
+            </div>
+
+            <div class="form-group">
+              <label for="content">Duyuru İçeriği <span class="req">*</span></label>
+              <textarea id="content" rows="4" placeholder="Örn: Canolar bugün 20:00'da Modlu Minecraft serimizde maden yapıyoruz, bekleriz!" required></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col">
+                <label for="channelType">Hedef Kanal</label>
+                <select id="channelType">
+                  <option value="live">📣 #gemi-duyuruları (Canlı Yayın Kanalı)</option>
+                  <option value="giveaway">🎁 #gemi-çekilişleri (Çekiliş Duyuruları)</option>
+                  <option value="video">🎥 #video-paylaşımları (Video Kanalı)</option>
+                </select>
+              </div>
+
+              <div class="form-group col">
+                <label for="pingRole">Etiketleme (Ping)</label>
+                <select id="pingRole">
+                  <option value="@everyone">@everyone (Tüm Sunucu)</option>
+                  <option value="@here">@here (Aktif Üyeler)</option>
+                  <option value="">Yok (Etiketsiz)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col">
+                <label for="streamTime">🎮 Yayın Başlama Saati (Geri Sayım İçin)</label>
+                <input type="datetime-local" id="streamTime">
+              </div>
+
+              <div class="form-group col">
+                <label for="scheduledAt">⏰ Botun Duyuruyu Göndereceği Saat <span class="req">*</span></label>
+                <input type="datetime-local" id="scheduledAt" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col">
+                <label for="color">Kart Rengi</label>
+                <input type="color" id="color" value="#53FC18">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="imageUrl">Görsel URL (İsteğe Bağlı)</label>
+              <input type="url" id="imageUrl" placeholder="https://i.imgur.com/... veya resim linki">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col">
+                <label for="buttonText">Buton Metni (İsteğe Bağlı)</label>
+                <input type="text" id="buttonText" value="🎮 Yayına Katıl" placeholder="Örn: 🎮 Yayına Katıl">
+              </div>
+              <div class="form-group col">
+                <label for="buttonUrl">Buton Linki (İsteğe Bağlı)</label>
+                <input type="url" id="buttonUrl" value="https://kick.com/playlever" placeholder="https://kick.com/playlever">
+              </div>
+            </div>
+
+            <div class="form-group checkbox-container">
+              <label for="enableCountdown" class="checkbox-label" style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; color: #e2e8f0; margin-top: 5px;">
+                <input type="checkbox" id="enableCountdown" checked style="width: 18px; height: 18px; accent-color: #53FC18;">
+                <span>⏳ Discord'da Canlı Geri Sayım Göster (Kalan Süre)</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Zamanla & Kaydet</button>
+              <button type="button" class="btn btn-accent" id="btnInstantSend"><i class="fa-solid fa-paper-plane"></i> Şimdi Gönder</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Discord Preview Card -->
+        <div class="glass-card preview-card">
+          <div class="card-header">
+            <h3><i class="fa-brands fa-discord"></i> Discord Canlı Önizleme</h3>
+          </div>
+
+          <div class="discord-chat-wrapper">
+            <div class="discord-message">
+              <div class="discord-avatar">
+                <img src="https://cdn.discordapp.com/embed/avatars/0.png" id="previewBotAvatar" alt="Bot Avatar">
+              </div>
+              <div class="discord-content">
+                <div class="discord-header">
+                  <span class="discord-author" id="previewBotName">LalaBot</span>
+                  <span class="discord-tag">BOT</span>
+                  <span class="discord-time">Bugün saat <span id="previewTime">14:00</span></span>
+                </div>
+
+                <div class="discord-ping-text" id="previewPing">@everyone</div>
+
+                <div class="discord-embed" id="previewEmbed" style="border-left-color: #53FC18;">
+                  <div class="discord-embed-title" id="previewEmbedTitle">🚀 Kick Minecraft Yayını</div>
+                  <div class="discord-embed-desc" id="previewEmbedDesc">Canolar bugün 20:00'da Modlu Minecraft serimizde maden yapıyoruz, bekleriz!</div>
+                  <div class="discord-embed-image" id="previewEmbedImageWrapper">
+                    <img src="" id="previewEmbedImage" alt="Embed image">
+                  </div>
+                  <div class="discord-embed-footer">
+                    <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/kick.png" id="previewFooterIcon" alt="Footer Icon">
+                    <span id="previewFooterText">LeverPlay • Kick Live</span>
+                  </div>
+                </div>
+
+                <div class="discord-buttons" id="previewButtons" style="display: block;">
+                  <button class="discord-btn" id="previewBtn">🎮 Yayına Katıl <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedules Table List -->
+      <section class="glass-card list-card" id="list-section">
+        <div class="card-header space-between">
+          <h3><i class="fa-solid fa-list-ul"></i> Zamanlanmış Görev Listesi</h3>
+          <button class="btn btn-secondary btn-sm" onclick="loadSchedules()"><i class="fa-solid fa-rotate-right"></i> Listeyi Yenile</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Başlık</th>
+                <th>Hedef Kanal</th>
+                <th>Planlanan Zaman</th>
+                <th>Etiket</th>
+                <th>Durum</th>
+                <th>Eylemler</th>
+              </tr>
+            </thead>
+            <tbody id="schedulesTableBody">
+              <tr>
+                <td colspan="6" class="empty-state">Henüz kayıtlı zamanlanmış duyuru bulunmuyor.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Analytics & Statistics Section -->
+      <section class="glass-card analytics-card" id="analytics-section" style="margin-top: 24px;">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-chart-line"></i> Duyuru & Yayın Analiz Paneli</h3>
+        </div>
+
+        <div class="analytics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 16px 0;">
+          <div class="analytics-box" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px;">
+            <h4 style="margin-bottom: 12px; color: #cbd5e1;"><i class="fa-solid fa-chart-pie"></i> Platform Dağılımı</h4>
+            <div class="platform-bar-item" style="margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px;">
+                <span>💚 Kick Duyuruları</span>
+                <strong id="analyticsKickCount">0</strong>
+              </div>
+              <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                <div id="analyticsKickBar" style="width: 0%; height: 100%; background: #53FC18; transition: width 0.5s;"></div>
+              </div>
+            </div>
+
+            <div class="platform-bar-item" style="margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px;">
+                <span>❤️ YouTube Duyuruları</span>
+                <strong id="analyticsYoutubeCount">0</strong>
+              </div>
+              <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                <div id="analyticsYoutubeBar" style="width: 0%; height: 100%; background: #FF0000; transition: width 0.5s;"></div>
+              </div>
+            </div>
+
+            <div class="platform-bar-item">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px;">
+                <span>💙 Genel Duyurular</span>
+                <strong id="analyticsGeneralCount">0</strong>
+              </div>
+              <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                <div id="analyticsGeneralBar" style="width: 0%; height: 100%; background: #5865F2; transition: width 0.5s;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-box" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <div style="font-size: 42px; color: #38bdf8; margin-bottom: 8px;"><i class="fa-solid fa-arrow-pointer"></i></div>
+            <h2 id="analyticsTotalClicks" style="font-size: 36px; font-weight: 700; color: #ffffff; margin: 0;">0</h2>
+            <span style="font-size: 14px; color: #94a3b8;">Yayın Linklerine Yapılan Toplam Tıklama</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

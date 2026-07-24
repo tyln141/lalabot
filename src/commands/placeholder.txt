@@ -1,0 +1,2 @@
+This directory is reserved for future Discord bot commands (e.g. Slash Commands).
+It is structured and ready for future integrations.

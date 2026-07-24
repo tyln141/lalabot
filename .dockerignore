@@ -1,0 +1,7 @@
+node_modules
+.env
+LalaBot.exe
+src/LalaBotLauncher.cs
+bin
+obj
+.git

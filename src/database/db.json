@@ -1,0 +1,104 @@
+{
+  "announcedIds": {
+    "youtube_video": [
+      "CQa5Miqzr18",
+      "OPgWF-xgLe8",
+      "MAaDJBEyQnk",
+      "dKI6qhXwpdM",
+      "J4Ym_7udUZc"
+    ],
+    "youtube_live": [],
+    "kick_live": []
+  },
+  "schedules": [
+    {
+      "id": "sch_1784291265586_poelr",
+      "title": "Modlu Minecraft Yayını #2",
+      "content": "Zorlu Minecraft maceramız ikinci bölümüyle kaldığımız yerden devam ediyoruz.",
+      "platform": "kick",
+      "channelType": "live",
+      "customChannelId": null,
+      "scheduledAt": "2026-07-17T12:29:00.000Z",
+      "streamTime": "2026-07-17T17:00:00.000Z",
+      "pingRole": "@everyone",
+      "imageUrl": null,
+      "color": "#53fc18",
+      "buttonText": "🎮 Yayına Katıl",
+      "buttonUrl": "https://kick.com/playlever",
+      "enableCountdown": true,
+      "status": "sent",
+      "createdAt": "2026-07-17T12:27:45.586Z",
+      "messageId": "1527653422369603656",
+      "sentChannelId": "1361784013676744844"
+    },
+    {
+      "id": "sch_1784482636990_gsw4l",
+      "title": "Project Zomboid Macerası",
+      "content": "Bugün yapamadığımız yayını yapıyoruz. 20:00'da Project Zomboid #taylanistifa",
+      "platform": "kick",
+      "channelType": "live",
+      "customChannelId": null,
+      "scheduledAt": "2026-07-19T21:00:00.000Z",
+      "streamTime": "2026-07-22T21:01:00.000Z",
+      "pingRole": "@everyone",
+      "imageUrl": null,
+      "color": "#53fc18",
+      "buttonText": "🎮 Yayına Katıl",
+      "buttonUrl": "https://kick.com/playlever",
+      "enableCountdown": true,
+      "status": "sent",
+      "createdAt": "2026-07-19T17:37:16.990Z",
+      "messageId": "1528507991064576122",
+      "sentChannelId": "1361784013676744844"
+    },
+    {
+      "id": "inst_1784710757990",
+      "title": "Project Zomboid",
+      "content": "Project Zomboid maceramıza devam ediyoruz.",
+      "platform": "kick",
+      "channelType": "live",
+      "customChannelId": null,
+      "pingRole": "@everyone",
+      "imageUrl": null,
+      "color": "#53fc18",
+      "buttonText": "🎮 Yayına Katıl",
+      "buttonUrl": "https://kick.com/playlever",
+      "enableCountdown": true,
+      "scheduledAt": "2026-07-22T08:59:17.991Z",
+      "streamTime": "2026-07-22T17:00:00.000Z",
+      "status": "sent",
+      "createdAt": "2026-07-22T08:59:17.991Z",
+      "messageId": "1529412514545274921",
+      "sentChannelId": "1361784013676744844"
+    },
+    {
+      "id": "inst_1784757556460",
+      "title": "Project Zomboid",
+      "content": "Bugün Project Zomboid maceramıza devam ediyoruz. 20:00'da",
+      "platform": "kick",
+      "channelType": "live",
+      "customChannelId": null,
+      "pingRole": "@everyone",
+      "imageUrl": null,
+      "color": "#53fc18",
+      "buttonText": "🎮 Yayına Katıl",
+      "buttonUrl": "https://kick.com/playlever",
+      "enableCountdown": true,
+      "scheduledAt": "2026-07-22T21:59:16.460Z",
+      "streamTime": "2026-07-23T17:00:00.000Z",
+      "status": "sent",
+      "createdAt": "2026-07-22T21:59:16.460Z",
+      "messageId": "1529608799399317576",
+      "sentChannelId": "1361784013676744844"
+    }
+  ],
+  "analytics": {
+    "totalClicks": 0,
+    "platformCounts": {
+      "kick": 4,
+      "youtube": 0,
+      "general": 0
+    }
+  },
+  "giveawayParticipants": {}
+}
